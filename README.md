@@ -1,8 +1,17 @@
 # Atlas120 | Island sea-level projections
 
-[Open the interactive atlas](https://strongwen.github.io/island-atlas-120/?v=15) · [Download the results](https://strongwen.github.io/island-atlas-120/Atlas120-data.zip?v=15)
+[Open the interactive atlas](https://strongwen.github.io/island-atlas-120/?v=16) · [Download the results](https://strongwen.github.io/island-atlas-120/Atlas120-data.zip?v=16)
 
 Explore 120 island study areas, 171 GNSS stations and 1,235,100 building footprints. Search for an island or station, switch between **Elevation** and **Buildings**, or use the combined view. InSAR observations are available in eight study areas. Zoom in to inspect individual footprints. The site works in current browsers without installation.
+
+## Inundated land
+
+The **Inundation** overlay opens on the coastline map. Toggle the overlay or adjust its opacity over **Elevation (DEM)**, **Buildings** or **Both**. The InSAR view is separate.
+
+- **Blue** shows land exposed at both the 2024 baseline and the selected high water. **Purple** shows additional exposure relative to 2024. The two colors together show the selected extent. If relative sea level falls, previously exposed land outside the new extent is left uncolored.
+- The maps use four-neighbor connectivity to the ocean on the original project grids, with the same regional masks, data coverage and window settings as the area calculations. Each cell is assigned to the lowest modeled water level at which it is connected. The model includes no storm surge, waves or defense operations. These are potential high-water extents.
+- Native cells are grouped into local map cells up to 1,400 pixels on the longer side. Color blends represent mixed cells. Opacity scales with the square root of exposed area fraction to keep narrow features visible. Display aggregation, shoreline alignment and rounding can affect the visible edges. Area totals use the original grids. Clear areas may include gaps in terrain coverage.
+- Each land bundle contains gzip segments indexed by study area. Each segment stores the map cell positions as little-endian 32-bit offsets within sorted water-level groups, followed by one byte per record for the fraction of the display cell. The map index contains the grid size, water-level order and cumulative record counts.
 
 ## Compare sea-level scenarios
 
